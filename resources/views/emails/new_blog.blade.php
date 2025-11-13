@@ -39,7 +39,7 @@
                     <!-- Footer -->
                     <tr>
                         <td style="background-color: #f0f0f0; padding: 20px; text-align: center; font-size: 12px; color: #888888;">
-                            You received this email because you subscribed to <a href="{{ url('/') }}" style="color: #007bff; text-decoration: none;">AllPrinterSetup.com</a><br>
+                            You received this email because you subscribed to <a href="{{ route('Index') }}" style="color: #007bff; text-decoration: none;">AllPrinterSetup.com</a><br>
                             If you no longer wish to receive updates, you can ignore this email.
                         </td>
                     </tr>

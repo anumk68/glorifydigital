@@ -1,284 +1,290 @@
-<footer class="footer">
-    <div class="container">
-        <div class="row g-4">
-            <!-- Logo & Description -->
-            <div class="col-lg-4 col-md-6 col-sm-12">
-                <div class="footer_logo">
-                    <a href="{{ route('home') }}">
-                    <img src="{{ asset('public/images/all_print_logo.webp') }}" alt="Brother">
-                    </a>
-                </div>
-                <p class="mt-3">
-                    Do not lose your productivity. Our expert team offers troubleshooting, maintenance, and solutions
-                    for all your printer-related issues.
-                </p>
- 
-                <h6 class="followus">Follow Us</h6>
-                <div class="follow_us">
-                    <a href="https://www.youtube.com/@allprintersetup"> <i class="fa-brands fa-youtube"></i></a>
- 
-                    <a href="https://x.com/allprintersetup"><i class="fa-solid fa-x"></i></a>
-                    <a href="https://www.facebook.com/allprintersetupusa/"><i class="fa-brands fa-facebook"></i></a>
-                    <a href="https://www.instagram.com/allprintersetupusa/"><i class="fa-brands fa-instagram"></i></a>
- 
-                </div>
- 
-            </div>
-            <!-- Useful Links -->
-            <!-- First 8 brands -->
-            <div class="col-lg-2 col-md-6 col-sm-12">
-                <h6 class="fw-bold">Useful Links</h6>
-                <ul class="list-unstyled">
-                    @foreach ($brands->take(8) as $brand)
-                        <li>
-                            <a href="{{ route('printer', ['brand_slug' => strtolower($brand->slug)]) }}">
-                                {{ strtoupper($brand->brand_name) }}
-                            </a>
-                        </li>
-                    @endforeach
-                     @php
-                        $slicedBrands = $brands->slice(8, 8);
-                        $specialSlug = 'installation-troubleshooting-printer';
-                    @endphp
- 
-                    @foreach ($slicedBrands as $brand)
-                        @if ($brand->slug !== $specialSlug)
-                            <li>
-                                <a href="{{ route('printer', ['brand_slug' => strtolower($brand->slug)]) }}">
-                                    {{ strtoupper($brand->brand_name) }}
-                                </a>
-                            </li>
-                        @endif
-                    @endforeach
-                    @foreach ($slicedBrands as $brand)
-                        @if ($brand->slug === $specialSlug)
-                            <li>
-                                <a href="{{ route('printer', ['brand_slug' => strtolower($brand->slug)]) }}">
-                                    {{ strtoupper($brand->brand_name) }}
-                                </a>
-                            </li>
-                        @endif
-                    @endforeach
-                </ul>
-            </div>
- 
-            <!-- Next 8 brands -->
-            <div class="col-lg-3 col-md-6 col-sm-12">
-                <h6 class="fw-bold">Knowledge Base</h6>
-                <ul class="list-unstyled">
-                    <li><a href="{{ route('blogs') }}">BLOGS</a></li>
-             
-                    <li><a href="{{ route('video') }}">VLOGS</a></li>
-                    <h6 class="fw-bold">Subscription</h6>
-                    <li><a href="{{ route('members') }}">PLANS</a></li>
-                         <h6 class="fw-bold">Company Details</h6>
-                    <li><a href="{{route('about') }}">ABOUT US</a></li>
-                    <li><a href="{{ route('contact') }}">GET SUPPORT</a></li>
- 
- 
- 
-                   
-                </ul>
- 
-            </div>
- 
-            <!-- Contact Info -->
-            <div class="col-lg-3 col-md-6 col-sm-12">
-                <h6 class="fw-bold">Contact Us</h6>
-                <ul class="list-unstyled">
-                    <li><i class="fa-solid fa-phone"></i><a href="tel:+1 8887684674">+1 8887684674</a></li>
-                    <!--<li><i class="fa-solid fa-envelope">
- 
-                    </i> <a href="mailto:support@printertouch.com">support@printertouch.com</a></li>-->
-                    <li><i class="fa-solid fa-envelope"></i> <a
-                            href="mailto:contact@allprintersetup.com">contact@allprintersetup.com</a></li>
-                    <li><i class="fa-solid fa-location-dot"></i> 1311 Park St Alameda, CA 94501</li>
-                </ul>
-                <h6 class="fw-bold mt-4">Subscribe Now</h6>
-                <p>Don’t miss our future updates! Get Subscribed Today!</p>
-                <form id="subscribeForm" class="d-flex" action="{{ route('subscribe') }}" method="POST">
-    @csrf
- 
-    <div class="d-flex flex-column w-100 me-2">
-        <input type="email" name="email" id="subscribeEmail" class="form-control me-2" placeholder="Your email">
-        <small class="text-danger d-none" id="emailError"></small>
-    </div>
- 
-   <button type="submit" id="subscribeBtn" class="btn btn-light text-black ms-2 bt-sm" style="height: 48px;">
-    Subscribe
-</button>
- 
-</form>
- 
-            </div>
-        </div>
-    </div>
-    <div class="bottom_foooter">
-        <div class="container">
-            <div class="row align-items-center">
-                <div class="col-md-6">
-                    <div class="copyright">
-                        © 2025. Printer All Rights Reserved.
-                    </div>
-                </div>
-                <div class="col-md-6">
-                    <div class="main_bottom_content">
-                        <ul>
-                            <li><a href="{{ route('privacy.policy') }}">Privacy-Policy</a></li>
-                            <li><a href="{{ route('terms.service') }}">Terms Condition</a></li>
-                        </ul>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
-</footer>
- 
- 
-<section class="button_fixed">
-    <div class="btn_main_contact_us">
-        <!-- Contact Us Button -->
-        <a href="javascript:void(0);" class="team-btn" id="toggleContactForm">Contact Us</a>
-       
-        <!-- Contact Form (hidden by default) -->
-        <div class="side-contact-form" id="contactForm">
-            <div class="form-container">
-                <span class="close-btn" id="closeContactForm">&times;</span>
-                @include('partials.common-form', [
-                    'brands' => $brands,
-                    'serviceSlug' => $service->slug ?? '',
-                    'prefix' => 'service16',
-                ])
-            </div>
-        </div>
-    </div>
-</section>
- 
-<div class="modal fade" id="exampleModal" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
-    <div class="modal-dialog">
-        <div class="row align-items-center">
-            <div class="col-md-6">
-                <div class="img_modal">
-                    <img src="{{ asset('public/images/popup_modal.jpg') }}" alt="">
-                </div>
-            </div>
-            <div class="col-md-6">
-                <div class="modal-content">
-                    <div class="modal-header">
-                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
-                    </div>
-                    <div class="modal-body">
-                        <div class="modal_form_contain">
- 
- 
-                            <div class="form-container">
-                                @include('partials.common-form', [
-                                    'brands' => $brands,
-                                    'serviceSlug' => $service->slug ?? '',
-                                    'prefix' => 'service15',
-                                ])
+ <style>
+     .main-footer__logo img {
+         width: 100%;
+         max-width: 230px;
+     }
+ </style>
+
+
+
+
+ <section class="main-footer">
+     <div class="main-footer__bg__overlay"></div><!-- /.main-footer__bg__overlay -->
+     <div class="container">
+         <div class="main-footer__wrapper">
+             <div class="row">
+                 <div class="col-xl-4 col-lg-4 col-md-6">
+                     <div class="footer-widget main-footer__left  wow fadeInUp" data-wow-duration='1500ms'
+                         data-wow-delay='000ms'>
+                         <div class="main-footer__logo">
+                             <a href="{{ route('Index') }}">
+                                 <img src="{{ asset('public/assets/images/logo_dark.png') }}" alt="">
+                             </a>
+                         </div>
+                         <p class="main-footer__desc">We help businesses grow effectively by leveraging digital
+                             strategies that drive results.
+                         </p>
+
+                     </div>
+                 </div><!-- /.col-xl-4 col-lg-4 col-md-6 -->
+                 <div class="col-xl-3 col-lg-2 col-md-6">
+                     <div class="footer-widget main-footer__navmenu  wow fadeInUp" data-wow-duration='1500ms'
+                         data-wow-delay='200ms'>
+                         <div class="main-footer__navmenu__title">
+                             <h5>Quick Links</h5>
+                         </div>
+                         <ul class="main-footer__navmenu__list">
+                             <li><a href="{{ route('about') }}">About Us</a></li>
+                             <li><a href="{{ route('contact') }}">Contact Us</a></li>
+                             <li><a href="{{ route('webDevelopment') }}">Web Development</a></li>
+                             <li><a href="{{ route('webDesign') }}">Web Design</a></li>
+                             <li><a href="{{ route('seoService') }}">Seo service</a></li>
+                             <li><a href="{{ route('privacyPolicy') }}">Privacy Policy</a></li>
+                             <li><a href="{{ route('refundPolicy') }}">Refund Policy</a></li>
+                             <li><a href="{{ route('termsConditions') }}">Terms & Conditions</a></li>
+                         </ul>
+                     </div>
+                 </div><!-- /.col-xl-3 col-lg-2 col-md-6 -->
+                 <div class="col-xl-2 col-lg-2 col-md-6">
+                     <div class="footer-widget main-footer__navmenu  wow fadeInUp" data-wow-duration='1500ms'
+                         data-wow-delay='400ms'>
+                         <div class="main-footer__navmenu__title">
+                             <h5>Digital Marketing</h5>
+                         </div>
+                         <ul class="main-footer__navmenu__list">
+                             <li><a href="{{ route('ppcServices') }}">PPC Service</a></li>
+                             <li><a href="{{ route('contentMarketingAgency') }}">Content Marketing Agency</a></li>
+                             <li><a href="{{ route('localSeo') }}">Local Seo</a></li>
+                             <li><a href="{{ route('socialMediaMarketing') }}">Social Media Marketing</a></li>
+                         </ul>
+                     </div>
+                 </div><!-- /.col-xl-2 col-lg-2 col-md-6 -->
+                 
+                 <div class="col-xl-3 col-lg-4 col-md-6">
+                     <div class="footer-widget main-footer__gallery  wow fadeInUp" data-wow-duration='1500ms'
+                         data-wow-delay='600ms'>
+                         <div class="main-footer__navmenu__title">
+                             <h5>Contact Us</h5>
+                         </div>
+                         <div class="footer-widget--gallry">
+                             <!-- <div class="footer-widget__grid">
+                               <a href="{{ url('gallery') }}"
+                                        class="footer-widget__grid-item popup-gallery"
+                                        style="background-image: url('{{ asset('public/assets/images/gallery/footer-widget-gallery-1.png') }}');">
+                                        </a>
+                                                                    <a href="{{ url('gallery') }}"
+                                        class="footer-widget__grid-item popup-gallery"
+                                        style="background-image: url('{{ asset('public/assets/images/gallery/footer-widget-2.png') }}');">
+                                        </a>
+                                                                    <a href="{{ url('gallery') }}"
+                                        class="footer-widget__grid-item popup-gallery"
+                                        style="background-image: url('{{ asset('public/assets/images/gallery/footer-widget-gallery3.png') }}');">
+                                        </a>
+                                                                    <a href="{{ url('gallery') }}"
+                                        class="footer-widget__grid-item popup-gallery"
+                                        style="background-image: url('{{ asset('public/assets/images/gallery/footer-4.png') }}');">
+                                        </a>
+
+                                    </div> -->
+                         </div>
+
+                         <div class="main-footer__socials">
+                             <a href="mailto:contact@gmail.com">contact@gmail.com</a>
+                         </div>
+
+                     </div>
+                 </div><!-- /.col-xl-3 col-lg-4 col-md-6 -->
+             </div><!-- /.row -->
+             <!-- <div class="main-footer__infu__card  wow fadeInUp" data-wow-duration='1500ms'
+                        data-wow-delay='800ms'>
+                        <div class="main-footer__infu">
+                            <div class="infu">
+                                <div class="infu__icon"><span class="icon-phone-1"></span></div>
+                                <div class="infu__link">
+                                    <a href="">+92 3800 8060</a>
+                                    <a href="">+21 9555-0114</a>
+                                </div>
                             </div>
- 
- 
+                            <div class="infu">
+                                <div class="infu__icon"><span class="icon-world"></span></div>
+                                <div class="infu__link">
+                                    <a href="">mitc@example.com</a>
+                                    <a href="">www.website.com</a>
+                                </div>
+                            </div>
                         </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
-</div>
- 
-<!-- Modal -->
- 
-<!-- jQuery and Owl Carousel JS -->
-<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/OwlCarousel2/2.3.4/owl.carousel.min.js"></script>
- 
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
- 
-<script>
-    $(document).ready(function() {
-        $(".testimonial-slider").owlCarousel({
-            loop: true,
-            margin: 20,
-            nav: true,
-            dots: true,
-            responsive: {
-                0: {
-                    items: 1
-                },
-                768: {
-                    items: 2
-                },
-                992: {
-                    items: 3
-                }
-            }
-        });
-    });
-</script>
-<script>
-    document.getElementById('subscribeForm').addEventListener('submit', function (e) {
-        e.preventDefault();
- 
-        const form = this;
-        const btn = document.getElementById('subscribeBtn');
-        const emailInput = document.getElementById('subscribeEmail');
-        const emailError = document.getElementById('emailError');
- 
-        // Reset UI
-        emailError.textContent = '';
-        emailError.classList.add('d-none');
-        btn.disabled = true;
- 
-        fetch(form.action, {
-            method: 'POST',
-            headers: {
-                'X-CSRF-TOKEN': '{{ csrf_token() }}',
-                'Accept': 'application/json',
-                'Content-Type': 'application/json',
-            },
-            body: JSON.stringify({
-                email: emailInput.value,
-            })
-        })
-        .then(async response => {
-            const data = await response.json();
- 
-            if (!response.ok) {
-                throw data;
-            }
- 
-            // Success
-            form.reset();
-            showToast(data.success, 'success');
-        })
-        .catch(err => {
-            if (err.errors && err.errors.email) {
-                emailError.textContent = err.errors.email[0];
-                emailError.classList.remove('d-none');
-            } else {
-                showToast('Something went wrong!', 'error');
-            }
-        })
-        .finally(() => {
-            btn.disabled = false;
-        });
-    });
- 
-    function showToast(message, type = 'success') {
-        const bg = type === 'success' ? 'bg-success' : 'bg-danger';
-        const toast = document.createElement('div');
-        toast.className = `toast align-items-center text-white ${bg} border-0 show position-fixed bottom-0 end-0 m-3`;
-        toast.style.zIndex = 9999;
-        toast.innerHTML = `
-            <div class="d-flex">
-                <div class="toast-body">${message}</div>
-                <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast"></button>
-            </div>
-        `;
-        document.body.appendChild(toast);
- 
-        setTimeout(() => toast.remove(), 3000);
-    }
-</script>
+                        <div class="main-footer__infu__card__line"></div>
+                        <div class="main-footer__infu">
+                            <div class="infu">
+                                <div class="infu__icon"><span class="icon-location"></span></div>
+                                <div class="infu__link">
+                                    <a href=""> 3891 Ranchview Dr. Richardson, California 62639</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div> -->
+         </div><!-- /.main-footer__wrapper -->
+     </div><!-- /.container -->
+     <div class="main-footer__bottom">
+         <div class="container">
+             <div class="main-footer__bottom__inner">
+                 <p class="main-footer__copyright"> &copy; Copyright <span class="dynamic-year"></span> by
+                     Glorify Digital</p>
+             </div><!-- /.main-footer__bottom__inner -->
+         </div><!-- /.container -->
+     </div><!-- /.main-footer__bottom -->
+ </section><!-- /.main-footer -->
+
+ </div><!-- /.page-wrapper -->
+
+
+
+ <div class="mobile-nav__wrapper">
+     <div class="mobile-nav__overlay mobile-nav__toggler"></div>
+     <!-- /.mobile-nav__overlay -->
+     <div class="mobile-nav__content">
+         <span class="mobile-nav__close mobile-nav__toggler"><i class="fa fa-times"></i></span>
+
+         <div class="logo-box">
+             <a href="{{ route('Index') }}" aria-label="logo image"><img
+                     src="{{ asset('public/assets/images/logo-light.png') }}" width="155" alt="logo drivschol"></a>
+         </div>
+         <!-- /.logo-box -->
+         <div class="mobile-nav__container"></div>
+         <!-- /.mobile-nav__container -->
+
+         {{-- <ul class="mobile-nav__contact list-unstyled">
+             <li>
+                 <i class="fa fa-envelope"></i>
+                 <a href="mailto:needhelp@drivschol.com">needhelp@drivschol.com</a>
+             </li>
+             <li>
+                 <i class="fa fa-phone-alt"></i>
+                 <a href="tel:666-888-0000">666 888 0000</a>
+             </li>
+         </ul><!-- /.mobile-nav__contact --> --}}
+         {{-- <div class="mobile-nav__social">
+             <!-- social link-->
+             <a href="https://facebook.com"><i class="fab fa-facebook-f" aria-hidden="true"></i></a>
+             <a href="https://twitter.com"><i class="fab fa-twitter" aria-hidden="true"></i></a>
+             <a href="https://pinterest.com"><i class="fab fa-pinterest-p" aria-hidden="true"></i></a>
+             <a href="https://instagram.com"><i class="fab fa-instagram" aria-hidden="true"></i></a>
+         </div><!-- /.mobile-nav__social --> --}}
+     </div>
+     <!-- /.mobile-nav__content -->
+ </div>
+ <!-- /.mobile-nav__wrapper -->
+
+ <div class="search-popup">
+     <div class="search-popup__overlay search-toggler"></div>
+     <!-- /.search-popup__overlay -->
+     <div class="search-popup__content">
+         <form role="search" method="get" class="search-popup__form" action="#">
+             <input type="text" id="search" placeholder="Search Here...">
+             <button type="submit" aria-label="search submit" class="getizy-btn btn-hover-cropping">
+                 <span class="icon-Search"></span>
+             </button>
+         </form>
+     </div>
+     <!-- /.search-popup__content -->
+ </div>
+ <!-- /.search-popup -->
+
+
+ <a href="#" data-target="html" class="scroll-to-target scroll-to-top">
+     <span class="scroll-to-top__text">back top</span>
+     <span class="scroll-to-top__wrapper"><span class="scroll-to-top__inner"></span></span>
+ </a>
+
+ <script src="{{ asset('public/assets/vendors/jquery/jquery-3.7.1.min.js') }}"></script>
+ <script src="{{ asset('public/assets/vendors/bootstrap/js/bootstrap.bundle.min.js') }}"></script>
+ <script src="{{ asset('public/assets/vendors/bootstrap-select/bootstrap-select.min.js') }}"></script>
+ <script src="{{ asset('public/assets/vendors/jarallax/jarallax.min.js') }}"></script>
+ <script src="{{ asset('public/assets/vendors/jquery-ui/jquery-ui.js') }}"></script>
+ <script src="{{ asset('public/assets/vendors/jquery-ajaxchimp/jquery.ajaxchimp.min.js') }}"></script>
+ <script src="{{ asset('public/assets/vendors/jquery-appear/jquery.appear.min.js') }}"></script>
+ <script src="{{ asset('public/assets/vendors/jquery-circle-progress/jquery.circle-progress.min.js') }}"></script>
+ <script src="{{ asset('public/assets/vendors/jquery-magnific-popup/jquery.magnific-popup.min.js') }}"></script>
+ <script src="{{ asset('public/assets/vendors/jquery-validate/jquery.validate.min.js') }}"></script>
+ <script src="{{ asset('public/assets/vendors/nouislider/nouislider.min.js') }}"></script>
+ <script src="{{ asset('public/assets/vendors/tiny-slider/tiny-slider.js') }}"></script>
+ <script src="{{ asset('public/assets/vendors/wnumb/wNumb.min.js') }}"></script>
+ <script src="{{ asset('public/assets/vendors/owl-carousel/js/owl.carousel.min.js') }}"></script>
+ <script src="{{ asset('public/assets/vendors/swiper/js/swiper-bundle.min.js') }}"></script>
+ <script src="{{ asset('public/assets/vendors/wow/wow.js') }}"></script>
+ <script src="{{ asset('public/assets/vendors/imagesloaded/imagesloaded.min.js') }}"></script>
+ <script src="{{ asset('public/assets/vendors/isotope/isotope.js') }}"></script>
+ <script src="{{ asset('public/assets/vendors/countdown/countdown.min.js') }}"></script>
+ <script src="{{ asset('public/assets/vendors/jquery-circleType/jquery.circleType.js') }}"></script>
+ <script src="{{ asset('public/assets/vendors/jquery-lettering/jquery.lettering.min.js') }}"></script>
+ <!-- template js -->
+ <script src="{{ asset('public/assets/js/getizy.js') }}"></script>
+ </body>
+
+
+ <script>
+     $(document).ready(function() {
+
+         // Live error removal
+         $('#contactForm input, #contactForm select').on('input change', function() {
+             let name = $(this).attr('name');
+             $('.error-' + name).text('');
+         });
+
+         // Form submit via AJAX
+         $('#contactForm').on('submit', function(e) {
+             e.preventDefault();
+
+             let form = $(this);
+             let actionUrl = form.attr('action');
+             let formData = form.serialize();
+
+             // clear previous errors
+             form.find('small.text-danger').text('');
+
+             $.ajax({
+                 url: actionUrl,
+                 method: "POST",
+                 data: formData,
+                 beforeSend: function() {
+                     form.find('button[type=submit]').prop('disabled', true).text(
+                         'Sending...');
+                 },
+                 success: function(response) {
+                     $('#formMessage')
+                         .hide()
+                         .html(`
+                        <div class="alert alert-success alert-dismissible fade show" role="alert">
+                            Message sent successfully!
+                            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                        </div>
+                    `)
+                         .fadeIn();
+
+                     setTimeout(function() {
+                         $('#formMessage .alert').alert('close');
+                     }, 3000);
+
+                     form.trigger('reset');
+                 },
+                 error: function(xhr) {
+                     if (xhr.status === 422) {
+                         let errors = xhr.responseJSON.errors;
+                         $.each(errors, function(key, value) {
+                             $('.error-' + key).text(value[0]);
+                         });
+                     } else {
+                         alert('Something went wrong, please try again.');
+                     }
+                 },
+                 complete: function() {
+                     form.find('button[type=submit]').prop('disabled', false).text(
+                         'Send a Message');
+                 }
+             });
+         });
+
+     });
+ </script>
+
+ </html>

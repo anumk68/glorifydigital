@@ -1,267 +1,281 @@
-<div class="top_header">
-    <div class="container">
-        <div class="call_header_number">
-            <div class="content_top">
-                <div class="left_facing_issue">
-                    <p>FACING ISSUE WITH YOUR PRINTER ? </p>
-                </div>
-                <div class="btn_top_popup">
-                    <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#exampleModal">
-                        BOOK FREE CONSULTATION
-                    </button>
-                </div>
-            </div>
-            <div class="call_number">
-                <img src="{{ asset('public/images/header_icons_2.jpg') }}" alt="printer_logo"> <a
-                    href="tel:+1 8887684674" class="btn">+1 8887684674</a>
-            </div>
-        </div>
-    </div>
-</div>
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@yield('title', 'Digital Marketing & Web Development | Glorify Digital')</title>
+    <meta name="description" content="@yield('meta_description', 'Glorify Digital offers expert digital marketing and web development services, helping businesses grow with tailored strategies, SEO, and creative web design.')">
+    <meta name="keywords" content="@yield('meta_keywords', '')">
+    <meta name="robots" content="noindex, nofollow">
+
+    <!-- Organisation Schema can be written here -->
+     <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  "name": "IT Care Digital",
+  "url": "https://itcaredigital.com/",
+  "publisher": {
+	"@type": "Organization",
+	"name": "IT Care Digital",
+	"logo": {
+  	"@type": "ImageObject",
+  	"url": "https://itcaredigital.com/public/frontend/assets/images/Artboard%201It%20care%20digital.png"
+	}
+  },
+  "hasPart": [
+	{
+  	"@type": "WebPage",
+  	"url": "https://itcaredigital.com/about-us"
+	},
+	{
+  	"@type": "WebPage",
+  	"url": "https://itcaredigital.com/web-development"
+	},
+	{
+  	"@type": "WebPage",
+  	"url": "https://itcaredigital.com/web-design"
+	},
+	{
+  	"@type": "WebPage",
+  	"url": "https://itcaredigital.com/search-engine-optimization"
+	},
+	{
+  	"@type": "WebPage",
+  	"url": "https://itcaredigital.com/ppc-services"
+	},
+	{
+  	"@type": "WebPage",
+  	"url": "https://itcaredigital.com/social-media-marketing"
+	},
+	{
+  	"@type": "WebPage",
+  	"url": "https://itcaredigital.com/digital-content-marketing"
+	},
+	{
+  	"@type": "WebPage",
+  	"url": "https://itcaredigital.com/local-seo"
+	},
+	{
+  	"@type": "WebPage",
+  	"url": "https://itcaredigital.com/ecommerce-seo"
+	},
+	{
+  	"@type": "WebPage",
+  	"url": "https://itcaredigital.com/blog"
+	},
+	{
+  	"@type": "WebPage",
+  	"url": "https://itcaredigital.com/contact-us"
+	}
+  ]
+}
+</script>
+
+
+    <!-- favicons Icons -->
+    <link rel="apple-touch-icon" sizes="180x180"
+        href="{{ asset('public/assets/images/favicons/apple-touch-icon.png') }}" />
+    <link rel="icon" type="image/png" sizes="32x32"
+        href="{{ asset('public/assets/images/favicons/favicon-32x32.png') }}" />
+    <link rel="icon" type="image/png" sizes="16x16"
+        href="{{ asset('public/assets/images/favicons/favicon-16x16.png') }}" />
+    <link rel="manifest" href="{{ asset('public/assets/images/favicons/site.webmanifest') }}" />
+
+    <!-- fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,200..800;1,200..800&display=swap"
+        rel="stylesheet">
+
+    <link rel="stylesheet" href="{{ asset('public/assets/vendors/bootstrap/css/bootstrap.min.css') }}" />
+    <link rel="stylesheet" href="{{ asset('public/assets/vendors/bootstrap-select/bootstrap-select.min.css') }}" />
+    <link rel="stylesheet" href="{{ asset('public/assets/vendors/animate/animate.min.css') }}" />
+    <link rel="stylesheet" href="{{ asset('public/assets/vendors/fontawesome/css/all.min.css') }}" />
+    <link rel="stylesheet" href="{{ asset('public/assets/vendors/jquery-ui/jquery-ui.css') }}" />
+    <link rel="stylesheet" href="{{ asset('public/assets/vendors/jarallax/jarallax.css') }}" />
+    <link rel="stylesheet"
+        href="{{ asset('public/assets/vendors/jquery-magnific-popup/jquery.magnific-popup.css') }}" />
+    <link rel="stylesheet" href="{{ asset('public/assets/vendors/getizy-icon/style.css') }}" />
+    <link rel="stylesheet" href="{{ asset('public/assets/vendors/nouislider/nouislider.min.css') }}" />
+    <link rel="stylesheet" href="{{ asset('public/assets/vendors/nouislider/nouislider.pips.css') }}" />
+    <link rel="stylesheet" href="{{ asset('public/assets/vendors/tiny-slider/tiny-slider.css') }}" />
+    <link rel="stylesheet" href="{{ asset('public/assets/vendors/owl-carousel/css/owl.carousel.min.css') }}" />
+    <link rel="stylesheet" href="{{ asset('public/assets/vendors/owl-carousel/css/owl.theme.default.min.css') }}" />
+    <link rel="stylesheet" href="{{ asset('public/assets/vendors/swiper/css/swiper-bundle.min.css') }}" />
+
+    <!-- template styles -->
+    <link rel="stylesheet" href="{{ asset('public/assets/css/getizy.css') }}" />
+</head>
+
+
 <style>
-    header {
-        position: sticky;
-        top: 0;
-        z-index: 1030;
-        /* higher than most elements */
-        background-color: #000;
-        /* or your navbar background color */
+    h6.content__call a {
+        color: #fff;
+        font-size: 16px;
     }
 </style>
 
-<header>
-    <nav class="navbar navbar-expand-lg navbar-dark">
-        <div class="container">
-            <!-- Mobile Right Side: Search + Button -->
-            <div class="right-header d-lg-none">
-                <input class="form-control custom-search form-control-sm" type="search" placeholder="Search blogs" />
-                <a href="tel:8888752997" class="call-btn btn-sm">Call Now</a>
-            </div>
+<body class="custom-cursor">
 
-            <!-- Toggle -->
-            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNavbar">
-                <span class="navbar-toggler-icon"></span>
-            </button>
-            <div class="logo_ahead_allprinter">
-                <a href="{{ route('home') }}"> <img src="{{ asset('public/images/all_print_logo.webp') }}"
-                        alt="Brother"></a>
-            </div>
-            <!-- Nav Links -->
-            <div class="collapse navbar-collapse" id="mainNavbar">
-                <ul class="navbar-nav me-auto mb-2 mb-lg-0">
-                    <li class="nav-item"><a class="nav-link" href="{{ route('home') }}">HOME</a></li>
-                    <li class="nav-item"><a class="nav-link" href="{{ route('about') }}">ABOUT US</a></li>
-                    <li class="nav-item dropdown  droping_printing" id="hoverDropdown">
-                        <a class="nav-link dropdown-toggle" href="#" id="servicesDropdown" role="button">
-                            PRINTER SUPPORT
-                        </a>
-                        <!-- <button class="dropdown-toggle-btn">Toggle Dropdown</button> -->
-                        <ul class="dropdown-menu" id="servicesMenu">
-                            <div class="container-fluid py-4">
-                                <div class="row">
-                                    <!-- Left Side (Brands) -->
-                                    <div class="col-lg-4 brand-box">
-                                        <div class="row" id="v-pills-tab" role="tablist" aria-orientation="vertical">
-                                            <div class="row mb-2">
-                                                @foreach ($brands as $index => $brand)
-                                                    @if ($brand->slug === 'installation-troubleshooting-printer')
-                                                        {{-- Skip for now, render after loop --}}
-                                                        @continue
-                                                    @endif
-                                                    <div class="col-6 mb-2">
-                                                        <button
-                                                            class="nav-link brand-btn w-100 {{ $loop->first ? 'active' : '' }}"
-                                                            id="brand-tab-{{ $brand->id }}" data-bs-toggle="pill"
-                                                            data-bs-target="#brand-{{ $brand->id }}" type="button"
-                                                            role="tab" aria-controls="brand-{{ $brand->id }}"
-                                                            aria-selected="{{ $loop->first ? 'true' : 'false' }}">
-                                                            {{ strtoupper($brand->brand_name) }}
-                                                        </button>
-                                                    </div>
-                                                @endforeach
+    <div class="custom-cursor__cursor"></div>
+    <div class="custom-cursor__cursor-two"></div>
 
-                                                {{-- Render the installation-troubleshooting-printer button at bottom full width --}}
-                                                @foreach ($brands as $brand)
-                                                    @if ($brand->slug === 'installation-troubleshooting-printer')
-                                                        <div class="col-12">
-                                                            <button class="nav-link brand-btn w-100"
-                                                                id="brand-tab-{{ $brand->id }}"
-                                                                data-bs-toggle="pill"
-                                                                data-bs-target="#brand-{{ $brand->id }}"
-                                                                type="button" role="tab"
-                                                                aria-controls="brand-{{ $brand->id }}"
-                                                                aria-selected="false">
-                                                                {{ strtoupper($brand->brand_name) }}
-                                                            </button>
-                                                        </div>
-                                                    @endif
-                                                @endforeach
-                                            </div>
-                                        </div>
-                                    </div>
+    <div class="preloader">
+        <div class="preloader__image" style="background-image: url(assets/images/loader.png);"></div>
+    </div>
+    <!-- /.preloader -->
+    <div class="page-wrapper">
+        <!-- <div class="topbar">
+            <div class="container-fluid">
+                <div class="topbar__inner">
+                    <ul class="list-unstyled topbar__info">
+                        <li>
+                            <i class="fa-solid fa-location-dot"></i>
+                            <a href="https://maps.app.goo.gl/RU419bHcAWhNFQqb8">30 Commercial Road Fratton, Australia
+                            </a>
+                        </li>
+                        <li>
+                            <i class="fa-solid fa-envelope"></i>
+                            <a href=" mailto:needhelp@company.com">needhelp@company.com</a>
+                        </li>
+                    </ul>
+                    <ul class="list-unstyled topbar__info">
+                        <li>
+                            <i class="fa-solid fa-clock"></i>
+                            <a href="">Mon to Sat: 8.00 am - 7.00 pm</a>
+                        </li>
+                    </ul>
+                    <div class="topbar__right topbar__info">
 
-                                    <!-- Right Side (Services) -->
-                                    <div class="col-lg-8 issue-box">
-                                        <div class="tab-content" id="v-pills-tabContent">
-                                            @foreach ($brands as $index => $brand)
-                                                <div class="tab-pane fade {{ $loop->first ? 'show active' : '' }}"
-                                                    id="brand-{{ $brand->id }}" role="tabpanel"
-                                                    aria-labelledby="brand-tab-{{ $brand->id }}">
-                                                    <div class="issue-title">
-                                                        <a
-                                                            href="{{ route('printer', ['brand_slug' => strtolower($brand->slug)]) }}">
-                                                            {{ strtoupper($brand->brand_name) }} PRINTER
-                                                        </a>
-
-                                                    </div>
-                                                    <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-3">
-                                                        @forelse($brand->services as $service)
-                                                            <div class="col">
-                                                                <a href="{{ route('service_detail', ['brand_slug' => $brand->slug, 'service_slug' => $service->slug]) }}"
-                                                                    style="text-decoration: none;">
-                                                                    <div class="issue-card">
-                                                                        {{ $service->service_name }}
-                                                                    </div>
-                                                                </a>
-
-
-                                                            </div>
-                                                        @empty
-                                                            <div class="col">
-                                                                <div class="issue-card">No Services Available</div>
-                                                            </div>
-                                                        @endforelse
-                                                    </div>
-                                                </div>
-                                            @endforeach
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                        </ul>
-                    </li>
-
-                    <!-- <li class="nav-item"><a class="nav-link" href="{{ route('blogs') }}">BLOGS</a></li> -->
-                    <li class="nav-item"><a class="nav-link" href="{{ route('members') }}">PLANS</a></li>
-                    <li class="nav-item"><a class="nav-link" href="{{ route('video') }}">VLOGS</a></li>
-                    <li class="nav-item"><a class="nav-link" href="{{ route('contact') }}">GET SUPPORT</a></li>
-                </ul>
-
-                <!-- Desktop Right Side -->
-                <div class="d-none d-lg-flex align-items-center gap-2 position-relative">
-               
-  <input id="searchInput" class="form-control custom-search" type="search"
-                        placeholder="Search blogs, printers, services">
-                          <div id="searchDropdown" class="dropdown-menu show w-100 mt-2"
-                        style="max-height: 250px; overflow-y: auto; display: none;">
+                        <div class="topbar__social">
+                            <a href="https://facebook.com">
+                                <i class="fab fa-facebook-f" aria-hidden="true"></i>
+                                <span class="sr-only">Facebook</span>
+                            </a>
+                            <a href="https://twitter.com">
+                                <i class="fab fa-twitter" aria-hidden="true"></i>
+                                <span class="sr-only">Twitter</span>
+                            </a>
+                            <a href="https://pinterest.com">
+                                <i class="fab fa-pinterest-p" aria-hidden="true"></i>
+                                <span class="sr-only">Pinterest</span>
+                            </a>
+                            <a href="https://instagram.com">
+                                <i class="fab fa-instagram" aria-hidden="true"></i>
+                                <span class="sr-only">Instagram</span>
+                            </a>
+                        </div>
                     </div>
- <a href="{{ Auth::guard('user')->check() ? route('account') : route('login_frontend') }}">
-    <i class="fa-solid fa-user"></i>
-</a>
-
-
-                    <!-- Suggestion Dropdown -->
-                  
-
-                    <!-- <a href="tel:8888752997" class="call-btn">Call Now</a> -->
                 </div>
-
             </div>
-        </div>
-    </nav>
-</header>
-<!-- mobile_header -->
+        </div> -->
 
-<div class="mobile_header">
-    <nav class="navbar navbar-expand-lg navbar-dark">
-        <div class="container">
-            <!-- Mobile Right Side: Search + Button -->
-          <div class="right-header d-lg-none" style="
-    align-items: center;
-">
-                <input class="form-control custom-search form-control-sm" type="search"
-                    placeholder="Search blogs" />
-                <a href="tel:8888752997" class="call-btn">Call Now</a>
-                <a href="#"> <i class="fa-solid fa-user"></i></a>
-                
-            </div>
-
-            <!-- Toggle -->
-            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNavbar">
-                <span class="navbar-toggler-icon"></span>
-            </button>
-
-            <!-- Nav Links -->
-            <div class="collapse navbar-collapse" id="mainNavbar">
-                <ul class="navbar-nav me-auto mb-2 mb-lg-0">
-                    <li class="nav-item"><a class="nav-link" href="{{ route('home') }}">HOME</a></li>
-                    <li class="nav-item"><a class="nav-link" href="{{ route('about') }}">ABOUT US</a></li>
-
-
-
-                    <li class="nav-item custom-dropdown position-relative">
-                        <a href="#" class="nav-link toggle-services-menu d-flex align-items-center gap-2"
-                            id="toggleServicesMenu">
-                            <span>SERVICES</span>
-                            <span class="toggle-icon">▼</span> <!-- ▼ -->
+        <header class="main-header sticky-header sticky-header--normal">
+            <div class="main-header__container-fluid container-fluid">
+                <div class="main-header__inner">
+                    <div class="main-header__logo">
+                        <a href="{{ route('Index') }}">
+                            <img src="{{ asset('public/assets/images/logo_dark.png') }}" alt="getizy HTML"
+                                width="100">
                         </a>
-                        <ul class="services-submenu">
-                            @php
-                                $specialSlug = 'installation-troubleshooting-printer';
-                            @endphp
+                    </div><!-- /.main-header__logo -->
+                    <div class="main-header__right">
+                        <div class="main-header__right__inner">
+                            <div class="main-header__right__left">
+                                <nav class="main-header__nav main-menu">
+                                    <ul class="main-menu__list">
+                                        <li class="{{ request()->routeIs('Index') ? 'active' : '' }}"> <a
+                                                href="{{ route('Index') }}">Home</a>
 
-                            {{-- First print all brands except the special one --}}
-                            @foreach ($brands as $brand)
-                                @if ($brand->slug !== $specialSlug)
-                                    <li>
-                                        <a href="{{ route('printer', ['brand_slug' => strtolower($brand->slug)]) }}">
-                                            {{ strtoupper($brand->brand_name) }}
-                                        </a>
-                                    </li>
-                                @endif
-                            @endforeach
+                                        </li>
+                                        <li class="{{ request()->routeIs('about') ? 'active' : '' }}"><a
+                                                href="{{ route('about') }}">About</a></li>
 
-                            {{-- Now print the special slug brand at the end --}}
-                            @foreach ($brands as $brand)
-                                @if ($brand->slug === $specialSlug)
-                                    <li>
-                                        <a href="{{ route('printer', ['brand_slug' => strtolower($brand->slug)]) }}">
-                                            {{ strtoupper($brand->brand_name) }}
-                                        </a>
-                                    </li>
-                                @endif
-                            @endforeach
+                                        <li class="dropdown"><a href="#">Digital Marketing</a>
+                                            <ul class="sub-menu">
+                                                <li
+                                                    class="{{ request()->routeIs('seoService') ? 'active' : '' }}  dropdown megamenu">
+                                                    <a href="{{ route('seoService') }}">SEO Services</a>
+                                                    <ul class="sub-menu">
+                                                        <li
+                                                            class="{{ request()->routeIs('localSeo') ? 'active' : '' }}">
+                                                            <a href="{{ route('localSeo') }}">Local SEO</a>
+                                                        </li>
+                                                        <li
+                                                            class="{{ request()->routeIs('ecommerceSeo') ? 'active' : '' }}">
+                                                            <a href="{{ route('ecommerceSeo') }}">E-Commerce SEO</a>
+                                                        </li>
+                                                        <li
+                                                            class="{{ request()->routeIs('contentMarketingAgency') ? 'active' : '' }}">
+                                                            <a href="{{ route('contentMarketingAgency') }}">Content
+                                                                Marketing Agency</a>
+                                                        </li>
+                                                    </ul>
+                                                </li>
+                                                <li class="{{ request()->routeIs('ppcServices') ? 'active' : '' }}"><a
+                                                        href="{{ route('ppcServices') }}">PPC Services</a></li>
+                                                <li
+                                                    class="{{ request()->routeIs('socialMediaMarketing') ? 'active' : '' }}">
+                                                    <a href="{{ route('socialMediaMarketing') }}">Social Media
+                                                        Marketing</a>
+                                                </li>
+                                            </ul>
+                                        </li>
 
-                            <li>
-                                <hr class="dropdown-divider">
-                            </li>
-                            <!-- <li><a href="{{ route('installation') }}">Installation and Troubleshooting</a></li> -->
-                        </ul>
-                    </li>
+                                        <li class="dropdown"><a href="#">Web Service</a>
+                                            <ul>
+                                                <li class="{{ request()->routeIs('webDesign') ? 'active' : '' }}"><a
+                                                        href="{{ route('webDesign') }}">Web Design</a></li>
+                                                <li
+                                                    class="{{ request()->routeIs('webDevelopment') ? 'active' : '' }}">
+                                                    <a href="{{ route('webDevelopment') }}">Web Development</a>
+                                                </li>
+                                            </ul>
+                                        </li>
 
+                                        <li><a href="{{ route('blogGrid') }}">Blog</a>
+                                        </li>
+                                        <li class="d-xl-none onMobileOnly">
+                                            <a href="{{ route('contact') }}">Contact Us</a>
+                                        </li>
 
-                    <li class="nav-item"><a class="nav-link" href="{{ route('members') }}">PLAN</a></li>
-                    <li class="nav-item"><a class="nav-link" href="{{ route('video') }}">VLOGS</a></li>
-                    <li class="nav-item"><a class="nav-link" href="{{ route('blogs') }}">BLOGS</a></li>
-                    <li class="nav-item"><a class="nav-link" href="{{ route('contact') }}">CONTACT US</a></li>
-                </ul>
+                                    </ul>
+                                </nav><!-- /.main-header__nav -->
+                            </div><!-- /.main-header__right__left -->
+                            <div class="main-header__right__right">
+                                <a href="{{ route('contact') }}"
+                                    class="getizy-btn btn-hover-cropping main-header__btn">
+                                    Contact Us
+                                </a>
+                                <div class="info-item">
 
-                <!-- Desktop Right Side -->
-                <div class="d-none d-lg-flex align-items-center gap-2">
-                    <input class="form-control custom-search" type="search" placeholder="Search blogs">
-                        
-                    <a href="tel:8888752997" class="call-btn">Call Now</a>
-                     <i class="fa-solid fa-user"></i>
-                </div>
-            </div>
-        </div>
-    </nav>
-</div>
+                                    <div class="content">
 
-<!-- <a href="tel:+18887684674" class="fixed-call-btn">
-  <span class="phone-icon"><i class="fa-solid fa-phone"></i></span>
-  <span class="phone-number">+1 888 768 4674</span>
-</a> -->
-<a href="tel:+18887684674" class="fixed-call-btn">
-    <i class="fa-solid fa-phone"></i>+1 8887684674
-</a>
+                                        <h6 class="content__call"><a
+                                                href="mailto:contact@gmail.com">contact@gmail.com</a></h6>
+                                    </div>
+
+                                </div>
+                                <!-- <div class="info-item ">
+                                    <a href="#" class="search-toggler info-item__btn">
+                                        <span class="icon-Search"></span><span class="sr-only">Search</span>
+                                    </a>
+                                </div>
+                                <div class="info-item ">
+                                    <a href="#" class=" info-item__btn">
+                                        <span class="icon-user-1"></span><span class="sr-only">Profile</span>
+                                    </a>
+                                </div> -->
+                            </div><!-- /.main-header__right__right -->
+                        </div><!-- /.main-header__right__inner -->
+                        <div class="mobile-nav__btn mobile-nav__toggler">
+                            <span></span>
+                            <span></span>
+                            <span></span>
+                        </div><!-- /.mobile-nav__toggler -->
+                    </div><!-- /.main-header__right -->
+                </div><!-- /.main-header__inner -->
+            </div><!-- /.container-fluid -->
+        </header><!-- /.main-header -->
